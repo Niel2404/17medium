@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>17medium</title>
+
+    <style>
+        :root {
+            --item-bg: lightblue;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 40px;
+        }
+
+        ol {
+            counter-reset: item;
+            padding: 0;
+        }
+
+        ol li {
+            list-style: none;
+            counter-increment: item;
+            background-color: var(--item-bg);
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        ol li::before {
+            content: counter(item) ". ";
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <ol>
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+        <li>Fourth item</li>
+    </ol>
+
+    <button onclick="changeColor()">Change Background Color</button>
+
+    <script>
+        function changeColor() {
+            document.documentElement.style.setProperty(
+                "--item-bg",
+                "lightgreen"
+            );
+        }
+    </script>
+
+</body>
+</html>
